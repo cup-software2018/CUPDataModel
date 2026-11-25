@@ -5,7 +5,7 @@
 # - HDF5Utils : HDF5-based event I/O utilities (optional)
 # ------------------------------------------------------------
 cmake_minimum_required ( VERSION 3.16 )
-project ( CUPDataModel VERSION 1.0.0 LANGUAGES CXX )
+project ( CUPDataModel LANGUAGES CXX )
 
 set ( CMAKE_EXPORT_COMPILE_COMMANDS ON )
 
@@ -94,12 +94,6 @@ configure_package_config_file (
     INSTALL_DESTINATION ${CUPDM_CMAKE_PACKAGE_DIR}
 )
 
-write_basic_package_version_file (
-    ${CMAKE_CURRENT_BINARY_DIR}/CUPDataModelConfigVersion.cmake
-    VERSION ${PROJECT_VERSION}
-    COMPATIBILITY SameMajorVersion
-)
-
 install ( EXPORT CUPDataModelTargets
     NAMESPACE CUPDataModel::
     DESTINATION ${CUPDM_CMAKE_PACKAGE_DIR}
@@ -107,7 +101,6 @@ install ( EXPORT CUPDataModelTargets
 
 install ( FILES
     ${CMAKE_CURRENT_BINARY_DIR}/CUPDataModelConfig.cmake
-    ${CMAKE_CURRENT_BINARY_DIR}/CUPDataModelConfigVersion.cmake
     DESTINATION ${CUPDM_CMAKE_PACKAGE_DIR}
 )
 

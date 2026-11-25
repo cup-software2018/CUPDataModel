@@ -400,7 +400,8 @@ herr_t H5FADCEvent::ReadEvent(int n)
     int fetch_size = std::min(max_safe_events, total_events - evtno);
 
     if (fetch_size > 0) {
-      fReadBufInfo.resize(fetch_size);
+      // Zero-fill: fields absent in older files (e.g. evtnum) are left untouched by H5Dread
+      fReadBufInfo.assign(fetch_size, EventInfo_t{});
       fReadBufIndex.resize(fetch_size);
 
       hsize_t offset_blk[1] = {static_cast<hsize_t>(evtno)};

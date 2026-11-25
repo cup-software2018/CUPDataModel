@@ -23,6 +23,7 @@ struct EventInfo_t {
   std::uint16_t ttype;
   std::uint16_t nhit;
   std::uint32_t tnum;
+  std::uint32_t evtnum;
   std::uint64_t ttime;
 
   static hid_t BuildType();
@@ -118,6 +119,7 @@ inline hid_t EventInfo_t::BuildType()
   H5Tinsert(type, "ttype", HOFFSET(EventInfo_t, ttype), H5T_STD_U16LE);
   H5Tinsert(type, "nhit", HOFFSET(EventInfo_t, nhit), H5T_STD_U16LE);
   H5Tinsert(type, "tnum", HOFFSET(EventInfo_t, tnum), H5T_STD_U32LE);
+  H5Tinsert(type, "evtnum", HOFFSET(EventInfo_t, evtnum), H5T_STD_U32LE);
   H5Tinsert(type, "ttime", HOFFSET(EventInfo_t, ttime), H5T_STD_U64LE);
   return type;
 }

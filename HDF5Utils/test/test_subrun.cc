@@ -39,8 +39,9 @@ void WriteSplitFADCEvents(int n_files, int events_per_file, int max_channels, in
     for (int i = 0; i < events_per_file; ++i) {
       int global_event_id = start_event_id + i;
 
-      EventInfo_t info;
+      EventInfo_t info{};
       info.tnum = global_event_id;
+      info.evtnum = global_event_id;
       info.ttime = static_cast<std::uint64_t>(global_event_id) * 10000ULL;
 
       // Deterministic calculation for channel counts instead of stochastic methods

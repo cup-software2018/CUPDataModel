@@ -176,11 +176,14 @@ Buffered HDF5 writer/reader for FADC and SADC data. Supports two storage layouts
 
 | Type | Fields |
 |------|--------|
-| `EventInfo_t` | `ttype`, `nhit`, `tnum`, `ttime` |
+| `EventInfo_t` | `ttype`, `nhit`, `tnum`, `evtnum`, `ttime` |
 | `FChannel_t` | `id`, `tbit`, `ped`, `time`, `waveform[16384]` |
 | `FChannelHeader_t` | `id`, `tbit`, `ped`, `time` (no waveform) |
 | `AChannel_t` | `id`, `tbit`, `adc`, `time` |
-| `SubRun_t` | subrun ID, event count, first/last event number |
+| `SubRun_t` | subrun ID, event count, first/last trigger number (`tnum`) |
+
+`tnum` is the trigger number from the hardware; `evtnum` is the event number assigned by the
+event builder. Files written before `evtnum` was added are still readable: `evtnum` reads as 0.
 
 After sourcing `setup_cupdm.sh`, run with:
 
@@ -216,7 +219,7 @@ void read_fadc_event()
     FChannel_t*  data = rEvent->GetData();   // array of info.nhit elements
 
     cout << "event " << i << "  nhit=" << info.nhit
-         << "  tnum=" << info.tnum << "\n";
+         << "  tnum=" << info.tnum << "  evtnum=" << info.evtnum << "\n";
     for (int j = 0; j < info.nhit; ++j)
       cout << "  ch " << data[j].id << "  wave[0]=" << data[j].waveform[0] << "\n";
   }

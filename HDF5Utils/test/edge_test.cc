@@ -78,8 +78,9 @@ void TestHandleLeak()
       break;
     }
 
-    EventInfo_t info;
+    EventInfo_t info{};
     info.tnum = i;
+    info.evtnum = i;
     info.ttime = i * 100ULL;
     info.nhit = 0;
 
@@ -120,8 +121,9 @@ void TestBufferBoundary()
   writer.Open();
 
   for (int i = 0; i < target_events; ++i) {
-    EventInfo_t info;
+    EventInfo_t info{};
     info.tnum = i;
+    info.evtnum = i;
     info.ttime = i * 10ULL;
 
     std::vector<FChannel_t> channels(1);
@@ -186,8 +188,9 @@ void TestBrokenChain()
   e1->SetNDP(10);
   w1.SetData(e1);
   w1.Open();
-  EventInfo_t info;
+  EventInfo_t info{};
   info.tnum = 1;
+  info.evtnum = 1;
   info.ttime = 1;
   std::vector<FChannel_t> ch;
   e1->AppendEvent(info, ch);

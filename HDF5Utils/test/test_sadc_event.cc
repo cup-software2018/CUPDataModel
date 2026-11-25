@@ -38,8 +38,9 @@ void WriteSADCEvent(const char * filename, int n_events, int max_channels)
   int total_channels_written = 0;
 
   for (int i = 0; i < n_events; ++i) {
-    EventInfo_t info;
+    EventInfo_t info{};
     info.tnum = i;
+    info.evtnum = i;
     info.ttime = static_cast<std::uint64_t>(i) * 5000ULL;
 
     // Determine the number of triggered channels for the current event

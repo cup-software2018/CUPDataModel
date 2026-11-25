@@ -21,8 +21,9 @@ void write_fadc_event(const char * filename = "test_fadc_events.h5", int n_event
   std::cout << "Generating " << n_events << " events with 4 channels each...\n";
 
   for (int i = 0; i < n_events; ++i) {
-    EventInfo_t info;
+    EventInfo_t info{};
     info.tnum = i;
+    info.evtnum = i;
     info.ttime = static_cast<std::uint64_t>(i) * 1000ULL;
 
     std::vector<FChannel_t> channels(n_channels);
