@@ -2,7 +2,7 @@
 # CUPDataModel top-level CMakeLists.txt
 # Provides offline data-reading libraries for CUPDAQ raw data:
 # - RawObjs   : ROOT-based raw event/channel objects
-# - HDF5Utils : HDF5-based event I/O utilities (optional)
+# - HDF5Utils : HDF5-based event I/O utilities
 # ------------------------------------------------------------
 cmake_minimum_required ( VERSION 3.16 )
 project ( CUPDataModel LANGUAGES CXX )
@@ -49,37 +49,29 @@ set ( CMAKE_INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}" )
 # ---- Global Compiler Settings ----
 add_compile_options ( -O2 )
 
-# ---- HDF5 (optional) ----
-option ( CUPDM_ENABLE_HDF5 "Enable HDF5-based utilities" ON )
-
-if ( CUPDM_ENABLE_HDF5 )
-  find_package ( HDF5 QUIET COMPONENTS C )
-
-  if ( NOT HDF5_FOUND AND CUPDM_AUTO_INSTALL_DEPENDENCIES AND CUPDM_IS_ROOT )
-    if ( CUPDM_DNF_EXECUTABLE )
-      cupdm_install_system_packages ( "hdf5" "hdf5-devel" )
-    elseif ( CUPDM_IS_UBUNTU AND CUPDM_DEBIAN_PKG_EXECUTABLE )
-      cupdm_install_system_packages ( "libhdf5-dev" )
-    else ()
-      message ( WARNING "Unsupported platform for HDF5 auto-install. Only RedHat (dnf) and Ubuntu (apt) are supported." )
-    endif ()
-    find_package ( HDF5 QUIET COMPONENTS C )
-  endif ()
-
-  if ( HDF5_FOUND )
-    message ( STATUS "HDF5 found (${HDF5_VERSION}): enabling HDF5Utils module" )
-    add_compile_definitions ( ENABLE_HDF5 )
-    add_subdirectory ( HDF5Utils )
-  else ()
-    message ( STATUS "HDF5 not found: skipping HDF5Utils module" )
-    set ( CUPDM_ENABLE_HDF5 OFF CACHE BOOL "Enable HDF5-based utilities" FORCE )
-  endif ()
-else ()
-  message ( STATUS "HDF5 disabled" )
+# ---- HDF5 (required) ----
+if ( DEFINED CUPDM_ENABLE_HDF5 AND NOT CUPDM_ENABLE_HDF5 )
+  message ( WARNING "CUPDM_ENABLE_HDF5 is obsolete and ignored: HDF5 is now a required dependency." )
 endif ()
+
+find_package ( HDF5 QUIET COMPONENTS C )
+
+if ( NOT HDF5_FOUND AND CUPDM_AUTO_INSTALL_DEPENDENCIES AND CUPDM_IS_ROOT )
+  if ( CUPDM_DNF_EXECUTABLE )
+    cupdm_install_system_packages ( "hdf5" "hdf5-devel" )
+  elseif ( CUPDM_IS_UBUNTU AND CUPDM_DEBIAN_PKG_EXECUTABLE )
+    cupdm_install_system_packages ( "libhdf5-dev" )
+  else ()
+    message ( WARNING "Unsupported platform for HDF5 auto-install. Only RedHat (dnf) and Ubuntu (apt) are supported." )
+  endif ()
+endif ()
+
+find_package ( HDF5 REQUIRED COMPONENTS C )
+message ( STATUS "HDF5 found (${HDF5_VERSION})" )
 
 # ---- Submodules ----
 add_subdirectory ( RawObjs )
+add_subdirectory ( HDF5Utils )
 
 # ---- CMake Package Config ----
 include ( CMakePackageConfigHelpers )

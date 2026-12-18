@@ -4,9 +4,7 @@ include(CMakeFindDependencyMacro)
 
 find_dependency(ROOT REQUIRED COMPONENTS Core RIO Hist)
 
-if(@CUPDM_ENABLE_HDF5@)
-  find_dependency(HDF5 COMPONENTS C)
-endif()
+find_dependency(HDF5 COMPONENTS C)
 
 include("${CMAKE_CURRENT_LIST_DIR}/CUPDataModelTargets.cmake")
 

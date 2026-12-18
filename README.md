@@ -27,7 +27,7 @@ CUPDataModel requires **C++17** and **CMake 3.16** or later. The following minim
 | Library | Version | Required by |
 |---------|---------|-------------|
 | ROOT    | ≥ 6.20  | RawObjs, HDF5Utils |
-| HDF5    | ≥ 1.10  | HDF5Utils (optional) |
+| HDF5    | ≥ 1.10  | HDF5Utils |
 | CMake   | ≥ 3.16  | build |
 
 ---
@@ -48,12 +48,6 @@ By default, CMake installs to `/usr/local` on Linux when `-DCMAKE_INSTALL_PREFIX
 If you run CMake as root and `-DCUPDM_AUTO_INSTALL_DEPENDENCIES=ON` (default), the build will attempt to install missing system dependencies automatically using `apt`, `apt-get`, `dnf`, or `yum`.
 
 On Ubuntu, if `snap` is available, CMake will prefer `snap install root` for ROOT instead of the Debian package names.
-
-To disable HDF5Utils:
-
-```bash
-cmake -S . -B build -DCUPDM_ENABLE_HDF5=OFF ...
-```
 
 After installing, source the environment script:
 
